@@ -1,161 +1,107 @@
-# Typeform PDF Generator
+# PDF Form Generator
 
-This Next.js application embeds a Typeform and automatically generates PDFs when users complete the form.
+A Next.js application that allows users to upload PDF forms and automatically detect form fields, then fill them out digitally.
 
 ## Features
 
-- Embedded Typeform with custom styling
-- Automatic PDF generation upon form completion
-- Manual PDF generation button
-- Responsive design
-- Webhook support for real-time form data
+- Upload PDF files and automatically detect form fields
+- Support for existing PDF form fields (text fields, checkboxes, radio buttons, dropdowns)
+- Intelligent form field generation for PDFs without existing form fields
+- Digital form filling interface
+- Generate filled PDFs for download
 
-## Setup Instructions
+## Getting Started
 
-### 1. Install Dependencies
+### Prerequisites
 
-```bash
-npm install
-```
+- Node.js 18+ 
+- npm or yarn
 
-### 2. Run the Development Server
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Testing the Application
+
+### Testing PDF Form Field Detection
+
+1. **Upload a PDF with existing form fields:**
+   - Use a PDF that has fillable form fields (text boxes, checkboxes, etc.)
+   - The app should detect these fields automatically
+
+2. **Upload a PDF without form fields:**
+   - Use a regular PDF document
+   - The app will analyze the PDF and create intelligent form fields based on common patterns
+
+3. **Test with different PDF types:**
+   - Simple forms (1 page, small file size)
+   - Complex forms (multiple pages, large file size)
+   - Forms with various field types
+
+### Debug Information
+
+The application includes debug information on the upload page that shows:
+- API connection status
+- PDF processing status
+- Number of form fields detected
+- Current step in the process
+
+### Common Issues and Solutions
+
+1. **"Failed to process PDF" error:**
+   - Check if the PDF file is corrupted
+   - Ensure the PDF is not password protected
+   - Verify the file size is under 10MB
+
+2. **No form fields detected:**
+   - The PDF may not have existing form fields
+   - The app will create intelligent form fields based on PDF analysis
+   - Check the console for detailed processing information
+
+3. **API connection issues:**
+   - Use the "Test API Connection" button to verify API functionality
+   - Check that the development server is running on port 3000
+
+## API Endpoints
+
+- `POST /api/upload-pdf` - Upload and analyze PDF for form fields
+- `POST /api/fill-pdf` - Fill PDF with form data
+- `GET /api/test` - Test API connectivity
+
+## Technical Details
+
+- **Frontend:** Next.js 15 with React 19
+- **PDF Processing:** pdf-lib for PDF manipulation
+- **Form Field Detection:** Automatic detection of existing PDF form fields
+- **Intelligent Field Generation:** Analysis-based form field creation for PDFs without existing fields
+
+## Troubleshooting
+
+If you're experiencing issues with form field detection:
+
+1. Check the browser console for error messages
+2. Verify the PDF file is valid and not corrupted
+3. Try with different PDF files to isolate the issue
+4. Use the debug information on the upload page
+5. Check the server logs for detailed error information
+
+## Development
+
+To run in development mode with detailed logging:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
-
-### 3. Configure Typeform Webhook (Optional)
-
-For automatic PDF generation with real form data, you can set up a Typeform webhook:
-
-1. Go to your Typeform dashboard
-2. Select your form
-3. Go to Settings > Integrations > Webhooks
-4. Add a new webhook with the URL: `https://your-domain.com/api/webhook`
-5. Select the "Form response" event
-6. Save the webhook
-
-### 4. Customize Your Form
-
-Replace the form ID in the following files with your own Typeform ID:
-
-- `src/app/page.js` (line 7)
-- `src/components/TypeformWithPDF.js` (line 47)
-
-## How It Works
-
-### Current Implementation
-
-The application currently provides two approaches:
-
-1. **Manual PDF Generation**: After completing the form, users see a button to generate a PDF
-2. **Webhook Integration**: When configured, the webhook automatically processes form submissions
-
-### PDF Content
-
-The generated PDF includes:
-- Form title
-- All question-answer pairs
-- Timestamp of generation
-- Professional formatting
-
-### File Structure
-
-```
-src/
-├── app/
-│   ├── api/
-│   │   └── webhook/
-│   │       └── route.js          # API endpoint for PDF generation
-│   ├── page.js                   # Main page component
-│   └── layout.js                 # App layout
-├── components/
-│   └── TypeformWithPDF.js        # Typeform component with PDF functionality
-└── ...
-```
-
-## API Endpoints
-
-### POST /api/webhook
-
-Handles form submissions and generates PDFs.
-
-**Request Body:**
-```json
-{
-  "event_type": "form_response",
-  "form_response": {
-    "answers": [...],
-    "definition": {
-      "fields": [...]
-    }
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "pdf": "data:application/pdf;base64,...",
-  "formData": {...}
-}
-```
-
-## Customization
-
-### Modify PDF Template
-
-Edit the PDF generation logic in `src/app/api/webhook/route.js`:
-
-```javascript
-// Add custom styling
-pdf.setFontSize(20);
-pdf.text('Your Custom Title', 20, 20);
-
-// Add custom content
-Object.entries(formData).forEach(([question, answer]) => {
-  // Your custom formatting
-});
-```
-
-### Add Custom Fields
-
-To include additional data in the PDF:
-
-```javascript
-formData['Custom Field'] = 'Custom Value';
-```
-
-## Troubleshooting
-
-### PDF Not Generating
-
-1. Check browser console for errors
-2. Verify the API endpoint is accessible
-3. Ensure jsPDF is properly installed
-
-### Form Not Loading
-
-1. Verify your Typeform ID is correct
-2. Check if the Typeform is published
-3. Ensure the embed script is loading
-
-### Webhook Issues
-
-1. Verify the webhook URL is publicly accessible
-2. Check Typeform webhook settings
-3. Review server logs for errors
-
-## Dependencies
-
-- `next`: React framework
-- `react`: UI library
-- `jspdf`: PDF generation
-- `@typeform/api-client`: Typeform API integration
-
-## License
-
-MIT License - feel free to use this project for your own applications.
+The application will provide detailed console output for debugging PDF processing and form field detection.
